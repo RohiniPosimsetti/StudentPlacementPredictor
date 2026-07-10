@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Admin Dashboard</h2>
+    {% if predictions %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Student</th><th>User</th><th>Chance</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for item in predictions %}
+            <tr>
+                <td>{{ item.student_name }}</td>
+                <td>{{ item.user_id }}</td>
+                <td>{{ item.placement_probability }}%</td>
+                <td>{% if item.selected %}Selected{% else %}Not Selected{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No predictions available.</p>
+    {% endif %}
+</section>
+{% endblock %}

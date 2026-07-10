@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid two-col">
+    <div class="card">
+        <h2>Placement Prediction Form</h2>
+        <form method="post" class="form-grid">
+            <label>Student Name
+                <input type="text" name="student_name" value="{{ form_data.student_name if form_data else '' }}" required>
+            </label>
+            <label>CGPA
+                <input type="number" step="0.01" min="0" max="10" name="cgpa" value="{{ form_data.cgpa if form_data else '' }}" required>
+            </label>
+            <label>Aptitude Score
+                <input type="number" step="1" min="0" max="100" name="aptitude_score" value="{{ form_data.aptitude_score if form_data else '' }}" required>
+            </label>
+            <label>Communication Skills
+                <input type="number" step="1" min="0" max="100" name="communication_skills" value="{{ form_data.communication_skills if form_data else '' }}" required>
+            </label>
+            <label>Technical Skills
+                <input type="number" step="1" min="0" max="100" name="technical_skills" value="{{ form_data.technical_skills if form_data else '' }}" required>
+            </label>
+            <label>Internship
+                <select name="internship" required>
+                    <option value="">Select</option>
+                    <option value="Yes" {% if form_data and form_data.internship == 'Yes' %}selected{% endif %}>Yes</option>
+                    <option value="No" {% if form_data and form_data.internship == 'No' %}selected{% endif %}>No</option>
+                </select>
+            </label>
+            <label>Number of Projects
+                <input type="number" min="0" name="number_of_projects" value="{{ form_data.number_of_projects if form_data else '' }}" required>
+            </label>
+            <label>Certifications
+                <input type="number" min="0" name="certifications" value="{{ form_data.certifications if form_data else '' }}" required>
+            </label>
+            <label>Backlogs
+                <input type="number" min="0" name="backlogs" value="{{ form_data.backlogs if form_data else '' }}" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Predict Placement</button>
+        </form>
+    </div>
+
+    <div class="card">
+        {% if result %}
+        <h2>Prediction Result</h2>
+        <div class="result-banner {% if result.selected %}success{% else %}warning{% endif %}">
+            <h3>{{ result.student_name }}</h3>
+            <p>Placement Chance: {{ result.placement_probability }}%</p>
+            <p>Status: {% if result.selected %}Selected{% else %}Not Selected{% endif %}</p>
+            <p>Confidence Score: {{ result.confidence_score }}%</p>
+            <p>Best Model: {{ result.best_model }}</p>
+        </div>
+        <h3>Suggestions</h3>
+        <ul class="feature-list">
+            {% for tip in result.suggestions %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <h2>How it works</h2>
+        <p>Fill in the form with the student’s profile to receive a placement prediction, model-backed confidence, and practical suggestions to strengthen your profile.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-grid">
+    <div class="card hero-card">
+        <p class="eyebrow">Final-year AI & ML portfolio project</p>
+        <h1>Build a confident placement story with data-driven insights.</h1>
+        <p>Authenticate, predict placements, review model accuracy, and generate polished PDF reports from one modern dashboard.</p>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="{{ url_for('register') }}">Create Account</a>
+            <a class="btn btn-secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+    <div class="card stats-card">
+        <div class="metric-box"><strong>Random Forest</strong><span>High-accuracy ensemble</span></div>
+        <div class="metric-box"><strong>Logistic Regression</strong><span>Interpretable baseline</span></div>
+        <div class="metric-box"><strong>SQLite</strong><span>Secure prediction history</span></div>
+        <div class="metric-box"><strong>PDF Reports</strong><span>Download-ready summaries</span></div>
+    </div>
+</section>
+{% endblock %}

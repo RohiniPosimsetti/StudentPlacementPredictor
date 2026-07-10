@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard-grid">
+    <div class="card">
+        <h2>Student Dashboard</h2>
+        <p>Welcome back, {{ session.get('username') }}. Track predictions, review metrics, and download reports from one place.</p>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="{{ url_for('predict') }}">New Prediction</a>
+            <a class="btn btn-secondary" href="{{ url_for('history') }}">Prediction History</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Current Model Summary</h3>
+        <ul class="feature-list">
+            {% for name, value in metrics.accuracy.items() %}
+            <li>{{ name }}: {{ value * 100 }}%</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Recent Predictions</h3>
+    {% if history %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Student</th><th>Chance</th><th>Status</th><th>Timestamp</th></tr>
+        </thead>
+        <tbody>
+            {% for item in history[:5] %}
+            <tr>
+                <td>{{ item.student_name }}</td>
+                <td>{{ item.placement_probability }}%</td>
+                <td>{% if item.selected %}Selected{% else %}Not Selected{% endif %}</td>
+                <td>{{ item.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No predictions yet. Start with the prediction form.</p>
+    {% endif %}
+</section>
+{% endblock %}

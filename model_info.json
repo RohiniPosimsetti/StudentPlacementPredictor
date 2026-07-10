@@ -1,0 +1,17 @@
+{
+  "best_model": "Logistic Regression",
+  "accuracy": {
+    "Random Forest": 0.6857,
+    "Logistic Regression": 0.7143
+  },
+  "feature_columns": [
+    "CGPA",
+    "Aptitude Score",
+    "Communication Skills",
+    "Technical Skills",
+    "Internship",
+    "Number of Projects",
+    "Certifications",
+    "Backlogs"
+  ]
+}

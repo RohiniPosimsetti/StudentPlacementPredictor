@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Feature Importance</h2>
+    <p>These values highlight the relative influence of each signal in the placement model.</p>
+    <img src="data:image/png;base64,{{ chart_b64 }}" alt="Feature importance chart" class="chart-image">
+    <ul class="feature-list">
+        {% for name, value in feature_importance.items() %}
+        <li>{{ name }}: {{ value * 100 }}%</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Model Accuracy Comparison</h2>
+    <p>The platform trains and compares two classifiers to select the stronger performer for predictions.</p>
+    <div class="grid two-col">
+        {% for name, value in metrics.accuracy.items() %}
+        <div class="metric-box large">
+            <strong>{{ name }}</strong>
+            <span>{{ value * 100 }}%</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="chart-card">
+        <h3>Performance Overview</h3>
+        <img src="data:image/png;base64,{{ chart_b64 }}" alt="Accuracy chart" class="chart-image">
+    </div>
+    <div class="card inner-card">
+        <h3>Selected Model</h3>
+        <p><strong>{{ metrics.best_model }}</strong> was picked because it achieved the highest accuracy during training.</p>
+    </div>
+</section>
+{% endblock %}

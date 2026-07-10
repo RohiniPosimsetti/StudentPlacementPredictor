@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Prediction History</h2>
+    {% if history %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Student</th><th>Chance</th><th>Status</th><th>Confidence</th><th>Report</th></tr>
+        </thead>
+        <tbody>
+            {% for item in history %}
+            <tr>
+                <td>{{ item.student_name }}</td>
+                <td>{{ item.placement_probability }}%</td>
+                <td>{% if item.selected %}Selected{% else %}Not Selected{% endif %}</td>
+                <td>{{ item.confidence_score }}%</td>
+                <td><a class="btn btn-secondary" href="{{ url_for('generate_report', prediction_id=item.id) }}">Download PDF</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No prediction history found.</p>
+    {% endif %}
+</section>
+{% endblock %}

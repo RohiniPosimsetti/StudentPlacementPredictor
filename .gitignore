@@ -1,0 +1,9 @@
+venv/
+**pycache**/
+*.pyc
+model.pkl
+scaler.pkl
+.env
+.idea/
+.vscode/
+.DS_Store
